@@ -5,6 +5,32 @@ Each entry is the GitHub release tag.
 kaiHEN Installer の主な変更履歴です (新しい順)。
 見出しは GitHub リリースのタグです。
 
+## 20261129-1042
+
+- The stock kaiHEN is now 20261128.1, the newest release.
+
+- To update kaiHEN, just update this app and start kaiHEN with the stock type: the new release is downloaded and prepared automatically.
+
+- 20261128.1 fixes a hang when launching a Switch 1 game with R held.
+
+- 20261128.1 adds LayeredFS support for Switch 1 games; their mods go in sdmc:/kaihen/contents/<title ID>/.
+
+- Known issue in 20261128.1: files with non-ASCII names (Japanese, accents, emoji) do not show in folder listings in OunceShell or over FTP; they can still be opened, downloaded and deleted by name.
+
+- The patched type is unchanged: its base stays on kaiHEN 20261117.1.
+
+- 純正版の kaiHEN を最新の 20261128.1 にしました。
+
+- kaiHEN をアップデートするには、このアプリを更新して純正版のまま kaiHEN を起動するだけです。新しいリリースは自動でダウンロードして用意します。
+
+- 20261128.1 では、R を押しながら Switch 1 のゲームを起動したときのハングが直っています。
+
+- 20261128.1 で Switch 1 のゲーム向け LayeredFS に対応しました。Mod は sdmc:/kaihen/contents/<タイトルID>/ に置きます。
+
+- 20261128.1 の既知の問題: 日本語などの非ASCII文字を含むファイル名は、OunceShell や FTP のフォルダ一覧に出ません。名前を指定すれば開く・ダウンロード・削除はできます。
+
+- パッチ版は変更ありません。土台は kaiHEN 20261117.1 のままです。
+
 ## 20261128-0420
 
 - All the improvements that were held in reserve are now in.

@@ -42,13 +42,15 @@ Switch 2 (ファームウェア **23.0.1 ちょうど**) で、シヴィライ�
 
   On the kaiHEN page you can choose between the **stock** type, used exactly as published, and a **patched** type.
 
-  The stock type is pinned to **20261127.1**, the newest kaiHEN release.
+  The stock type is pinned to **20261128.1**, the newest kaiHEN release.
 
   To update kaiHEN, just update this app and start kaiHEN with the stock type: the new release is downloaded and prepared automatically.
 
-  20261127.1 brings back support for dynamically linked homebrew, and the shared libraries it needs (kaihen/lib) are copied to the SD card automatically when you install homebrew from the catalog.
+  20261128.1 supports dynamically linked homebrew, and the shared libraries it needs (kaihen/lib) are copied to the SD card automatically when you install homebrew from the catalog.
 
-  When you start 20261127.1 for the first time, restart the console first if an older kaiHEN has run since the last restart (an upstream requirement for this release).
+  20261128.1 fixes a hang when launching a Switch 1 game with R held, and adds LayeredFS support for Switch 1 games.
+
+  Known issue in 20261128.1: files with non-ASCII names (Japanese, accents, emoji) do not show in folder listings in OunceShell or over FTP; they can still be opened, downloaded and deleted by name.
 
   The patched type keeps its own base pin: it overlays switch2-modbridge's ro:dmnt binaries onto kaiHEN **20261117.1**, the release those patches are built against, so it does not follow the stock pin.
 
@@ -62,13 +64,15 @@ Switch 2 (ファームウェア **23.0.1 ちょうど**) で、シヴィライ�
 
   「kaiHENを導入」のページで、公開ファイルをそのまま使う**純正版**と、**パッチ版**を選べます。
 
-  純正版は、最新の kaiHEN **20261127.1** に固定しています。
+  純正版は、最新の kaiHEN **20261128.1** に固定しています。
 
   kaiHEN をアップデートするには、このアプリを更新して純正版のまま kaiHEN を起動するだけです。新しいリリースは自動でダウンロードして用意します。
 
-  20261127.1 では動的リンクの自作ソフトへの対応が戻り、必要な共有ライブラリ (kaihen/lib) は、カタログから自作ソフトをインストールするときに SD カードへ自動でコピーします。
+  20261128.1 は動的リンクの自作ソフトに対応し、必要な共有ライブラリ (kaihen/lib) は、カタログから自作ソフトをインストールするときに SD カードへ自動でコピーします。
 
-  20261127.1 を初めて起動するときは、前回の再起動後に古い kaiHEN を起動したことがある場合、先に本体を再起動してください (この版の上流の要件です)。
+  20261128.1 では、R を押しながら Switch 1 のゲームを起動したときのハングが直り、Switch 1 のゲーム向け LayeredFS に対応しました。
+
+  20261128.1 の既知の問題: 日本語などの非ASCII文字を含むファイル名は、OunceShell や FTP のフォルダ一覧に出ません。名前を指定すれば開く・ダウンロード・削除はできます。
 
   パッチ版の土台は別に固定しています。パッチが対応するリリースである kaiHEN **20261117.1** に switch2-modbridge の ro:dmnt バイナリを重ねたもので、純正版のピンには追従しません。
 
