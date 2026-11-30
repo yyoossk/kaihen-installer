@@ -5,6 +5,28 @@ Each entry is the GitHub release tag.
 kaiHEN Installer の主な変更履歴です (新しい順)。
 見出しは GitHub リリースのタグです。
 
+## 20261130-1132
+
+- Two new apps in the homebrew catalog for stock kaiHEN: HPAK and CivSwitchFS-kaiHEN.
+
+- HPAK (by ouncebrew) is a package manager for kaiHEN / Horizon OS.
+
+- It resolves dependencies, reads package repositories and downloads homebrew directly on the console.
+
+- CivSwitchFS-kaiHEN (by s8n) is the official kaiHEN 20261128.1 package re-ordered for CivSwitchFS, payload files included.
+
+- Installing it writes the package's SD card image to the card as-is.
+
+- 純正 kaiHEN 用のカタログに、自作ソフトを2件追加しました (HPAK と CivSwitchFS-kaiHEN)。
+
+- HPAK (ouncebrew 作) は、kaiHEN / Horizon OS 向けのパッケージマネージャーです。
+
+- 依存関係の解決やリポジトリの読み込みができて、本体で直接ダウンロードもできます。
+
+- CivSwitchFS-kaiHEN (s8n 作) は、公式 kaiHEN 20261128.1 を CivSwitchFS 向けに並べ替えたパッケージで、ペイロードのファイルも入っています。
+
+- インストールすると、パッケージの SD カードイメージがそのまま SD に入ります。
+
 ## 20261129-1042
 
 - The stock kaiHEN is now 20261128.1, the newest release.

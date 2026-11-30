@@ -127,6 +127,8 @@ func builtinApps() []*appEntry {
 		{ID: "AlexTech01/local-update-tool", Kind: "nro", Builtin: true, Name: "Local Update Tool", Source: "release", InstallPath: "local-update-tool/local-update-tool.nro", Added: "20261126"},
 		{ID: "davidkalil10/n-launcher", Kind: "nro", Builtin: true, Name: "N Launcher", Source: "release", InstallPath: "n-launcher/n-launcher.nro", Added: "20261127"},
 		{ID: "Sank-kab/KaiVesper", Kind: "nro", Builtin: true, Name: "KaiVesper", Source: "release", PreRelease: true, Patched: true},
+		{ID: "ouncebrew/hpak", Kind: "nro", Builtin: true, Name: "HPAK", Source: "release", Added: "20261130"},
+		{ID: "s8n/CivSwitchFS-kaiHEN", Kind: "nro", Builtin: true, Name: "CivSwitchFS-kaiHEN", Source: "release", Added: "20261130"},
 	}
 }
 
@@ -665,7 +667,9 @@ func downloadExtrasLocked(a *appEntry, log logFn) error {
 // to be extracted at the SD root (paths under switch/ or kaihen/, or a
 // top-level retroarch/ data folder, e.g. RetroArch or the FTPD plugin)
 // which is extracted verbatim into the cache's root/ folder and uploaded
-// path by path.
+// path by path. An SD-card image rooted at sdcard/ (CivSwitchFS-kaiHEN)
+// maps through the same segment search, and a file directly under
+// sdcard/ lands at the SD root (hbmenu.nro).
 func downloadNroZipLocked(a *appEntry, raw []byte) error {
 	zr, err := zip.NewReader(bytes.NewReader(raw), int64(len(raw)))
 	if err != nil {
@@ -686,6 +690,14 @@ func downloadNroZipLocked(a *appEntry, raw []byte) error {
 			continue
 		}
 		parts := strings.Split(name, "/")
+		if parts[0] == "sdcard" && len(parts) == 2 {
+			// An SD-card image zip (CivSwitchFS-kaiHEN): a file
+			// directly under sdcard/ belongs at the SD root
+			// (hbmenu.nro). Deeper paths fall through to the
+			// switch/kaihen segment search below.
+			tree = append(tree, zent{f, parts[1]})
+			continue
+		}
 		segAt := -1
 		if parts[0] == "retroarch" {
 			// RetroArch keeps its data (assets, cores, info) in a

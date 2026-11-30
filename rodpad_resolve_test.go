@@ -10,13 +10,13 @@ func TestRodpadResolves(t *testing.T) {
 		id, tag, nro string
 		pre          bool
 	}{
-		{"Rodpad/SW2NES", "v2.15.1", "sw2nes.nro", false},
-		{"Rodpad/SW2SNES", "v1.3.1", "sw2snes.nro", false},
+		{"Rodpad/SW2NES", "v2.16.1", "sw2nes.nro", false},
+		{"Rodpad/SW2SNES", "v1.4.1", "sw2snes.nro", false},
 		{"Rodpad/SW2Transfer", "v2.0.2", "sw2transfer.nro", false},
 		// SW2PS2 tracks the newest release overall (prereleases
 		// included), per the user's 2026-11-25 decision; the newest
-		// overall is now v1.6.0-experimental.1 (2026-11-29).
-		{"Rodpad/SW2PS2", "v1.6.0-experimental.1", "sw2ps2.nro", true},
+		// overall is now v1.6.1 (2026-11-30).
+		{"Rodpad/SW2PS2", "v1.6.1", "sw2ps2.nro", true},
 	}
 	for _, c := range cases {
 		a := &appEntry{ID: c.id, Kind: "nro", Source: "release", PreRelease: c.pre}
