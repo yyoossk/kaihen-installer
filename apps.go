@@ -126,6 +126,7 @@ func builtinApps() []*appEntry {
 		{ID: "cainan-c/reset-launch-version", Kind: "nro", Builtin: true, Name: "Reset Launch Version", Source: "release", Added: "20261125"},
 		{ID: "AlexTech01/local-update-tool", Kind: "nro", Builtin: true, Name: "Local Update Tool", Source: "release", InstallPath: "local-update-tool/local-update-tool.nro", Added: "20261126"},
 		{ID: "davidkalil10/n-launcher", Kind: "nro", Builtin: true, Name: "N Launcher", Source: "release", InstallPath: "n-launcher/n-launcher.nro", Added: "20261127"},
+		{ID: "silver115/PKForge-Switch2", Kind: "nro", Builtin: true, Name: "PKForge Console", Source: "release", AssetHint: "PKForge.nro", Added: "20261129"},
 		{ID: "Sank-kab/KaiVesper", Kind: "nro", Builtin: true, Name: "KaiVesper", Source: "release", PreRelease: true, Patched: true},
 		{ID: "ouncebrew/hpak", Kind: "nro", Builtin: true, Name: "HPAK", Source: "release", Added: "20261130"},
 		{ID: "s8n/CivSwitchFS-kaiHEN", Kind: "nro", Builtin: true, Name: "CivSwitchFS-kaiHEN", Source: "release", Added: "20261130"},
