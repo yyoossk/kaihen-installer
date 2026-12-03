@@ -13,8 +13,8 @@ func TestCivSwitchFSKaihenResolves(t *testing.T) {
 	if err != nil {
 		t.Fatalf("fetchRelease: %v", err)
 	}
-	if tag != "20261128.1" {
-		t.Fatalf("tag = %q, want %q", tag, "20261128.1")
+	if tag != "20261201" {
+		t.Fatalf("tag = %q, want %q", tag, "20261201")
 	}
 	if !pickNroAsset(a, assets) {
 		t.Fatalf("no downloadable asset among: %v", assets)

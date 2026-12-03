@@ -50,7 +50,7 @@ import (
 const (
 	// Two variants are offered, chosen on the kaiHEN page, with
 	// independent pins. The stock variant tracks the newest kaiHEN
-	// release (20261128.1; the sdcard/ layout and the kaihen/lib
+	// release (20261201.1; the sdcard/ layout and the kaihen/lib
 	// shared libraries came back with 20261127.1), used exactly as
 	// published. The patched
 	// variant overlays nicholasyoannou/switch2-modbridge's prebuilt
@@ -60,14 +60,14 @@ const (
 	// (kaihenBase* below) stays on 20261117.1 even as the stock pin
 	// moves on. The patched variant is what KaiVesper and other
 	// modloader software require; everything else runs on stock.
-	// The variant is recorded in the dist tag file ("20261128.1" or
+	// The variant is recorded in the dist tag file ("20261201.1" or
 	// "20261117.1+patched"), and switching variants re-prepares the
 	// dist. The engine validates only that the dist files exist (no
 	// version or hash check).
-	kaihenTag  = "20261128.1"
-	kaihenURL  = "https://github.com/ouncebrew/kaihen/releases/download/20261128.1/kaiHEN-20261128.1.zip"
-	kaihenSize = 20953664
-	kaihenSHA  = "d053160eb39c56935cb1825719cc7e1d567a0d067a7a87a7e7419c4f132ed219"
+	kaihenTag  = "20261201.1"
+	kaihenURL  = "https://github.com/ouncebrew/kaihen/releases/download/20261201.1/kaiHEN-20261201.1.zip"
+	kaihenSize = 20965958
+	kaihenSHA  = "352ab7668b3bea2aa096718bc9aef687880dcddac31ca634b1229c5d6559d1be"
 
 	// The patched variant keeps its own base pin, independent of
 	// the stock pin above: switch2-modbridge's patches are built

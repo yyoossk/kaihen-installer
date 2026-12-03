@@ -7,7 +7,7 @@ import (
 )
 
 // Live checks of the pinned kaiHEN dists and their two variants.
-// Stock: ensureKaihen must download the real 20261128.1 release
+// Stock: ensureKaihen must download the real 20261201.1 release
 // zip, verify it against the pin, and unpack the sdcard/ layout
 // into the root layout the bundled kit engine expects (hen/main,
 // game/main, hbmenu.nro, programs/ounceshell.nro), keeping the
@@ -18,8 +18,8 @@ import (
 // variants re-prepares the dist.
 
 const (
-	stockHenSHA = "fe6688971179fbec6961df8ce3e47a7a5eda6b3730b3383190bc9ba78a621511"
-	stockRoSHA  = "cf0b7c22816b1b2edd4901f82dcedf61a6699ee050e6c4092ea0b32588c0d952"
+	stockHenSHA = "12b37e3b59635bfdddc5938ec5b04a2e36ad918da3a6ca50250f5d3d09d03c01"
+	stockRoSHA  = "1fa183f096c3cbecc4c4a6d5da056d29ff260f4657e0edb59798f9334bc51b2f"
 )
 
 func TestEnsureKaihenDist(t *testing.T) {

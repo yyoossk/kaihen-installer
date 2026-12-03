@@ -5,6 +5,32 @@ Each entry is the GitHub release tag.
 kaiHEN Installer の主な変更履歴です (新しい順)。
 見出しは GitHub リリースのタグです。
 
+## 20261203-0811
+
+- The stock kaiHEN is now 20261201.1, the newest release.
+
+- To update kaiHEN, just update this app and start kaiHEN with the stock type: the new release is downloaded and prepared automatically.
+
+- In 20261201.1, plugins can now get the file-system process handle from kaiHEN (protocol 14), so a plugin can patch the file system through ro:dmnt without kaiHEN itself shipping the patch.
+
+- If another kaiHEN has run since the console was last restarted, restart the console before the first start of 20261201.1: LayeredFS is installed only once per boot.
+
+- The known issue from 20261128.1 remains: files with non-ASCII names do not show in folder listings in OunceShell or over FTP; they can still be opened, downloaded and deleted by name.
+
+- The patched type is unchanged: its base stays on kaiHEN 20261117.1.
+
+- 純正版の kaiHEN を最新の 20261201.1 にしました。
+
+- kaiHEN をアップデートするには、このアプリを更新して純正版のまま kaiHEN を起動するだけです。新しいリリースは自動でダウンロードして用意します。
+
+- 20261201.1 では、プラグインが kaiHEN からファイルシステムのプロセスハンドルを取得できるようになりました (protocol 14)。プラグイン側から ro:dmnt 経由でファイルシステムにパッチを当てられます。
+
+- 前回の起動から別の kaiHEN が動いていた場合は、20261201.1 の初回起動の前に本体を再起動してください。LayeredFS は起動ごとに1回だけ入ります。
+
+- 20261128.1 からの既知の問題はそのままです。日本語などの非ASCII文字を含むファイル名は、OunceShell や FTP のフォルダ一覧に出ません。名前を指定すれば開く・ダウンロード・削除はできます。
+
+- パッチ版は変更ありません。土台は kaiHEN 20261117.1 のままです。
+
 ## 20261130-1132
 
 - Two new apps in the homebrew catalog for stock kaiHEN: HPAK and CivSwitchFS-kaiHEN.
