@@ -5,6 +5,24 @@ Each entry is the GitHub release tag.
 kaiHEN Installer の主な変更履歴です (新しい順)。
 見出しは GitHub リリースのタグです。
 
+## 20261206-2131
+
+- Added NS2xZilla to the homebrew catalog (for stock kaiHEN).
+
+- NS2xZilla is a file manager for Switch 2, forked from OunceShell, with an integrated FTP server and USB file transfers.
+
+- It is installed to switch/NS2xZilla/NS2xZilla.nro, as its release specifies.
+
+- The stock catalog now has 40 apps.
+
+- 自作ソフトのカタログに NS2xZilla を追加しました (純正 kaiHEN 用)。
+
+- NS2xZilla は OunceShell から分かれた Switch 2 用のファイルマネージャーで、FTP サーバーと USB 転送を内蔵しています。
+
+- リリースの指定どおり、switch/NS2xZilla/NS2xZilla.nro にインストールされます。
+
+- 純正用カタログは40本になりました。
+
 ## 20261203-0811
 
 - The stock kaiHEN is now 20261201.1, the newest release.

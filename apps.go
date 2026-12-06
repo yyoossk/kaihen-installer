@@ -129,6 +129,7 @@ func builtinApps() []*appEntry {
 		{ID: "Sank-kab/KaiVesper", Kind: "nro", Builtin: true, Name: "KaiVesper", Source: "release", PreRelease: true, Patched: true},
 		{ID: "ouncebrew/hpak", Kind: "nro", Builtin: true, Name: "HPAK", Source: "release", Added: "20261130"},
 		{ID: "s8n/CivSwitchFS-kaiHEN", Kind: "nro", Builtin: true, Name: "CivSwitchFS-kaiHEN", Source: "release", Added: "20261130"},
+		{ID: "blueshockz47/NS2xZilla", Kind: "nro", Builtin: true, Name: "NS2xZilla", Source: "release", InstallPath: "NS2xZilla/NS2xZilla.nro", Added: "20261206"},
 	}
 }
 
