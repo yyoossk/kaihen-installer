@@ -5,6 +5,52 @@ Each entry is the GitHub release tag.
 kaiHEN Installer の主な変更履歴です (新しい順)。
 見出しは GitHub リリースのタグです。
 
+## 20261208-1116
+
+- Added six apps to the homebrew catalog (for stock kaiHEN): KaiTube, NX2 BreRun, KaiClear, kaiHEN Updater, KaiCheat and PKForge (silver115).
+
+- KaiTube is a YouTube player for Switch 2.
+
+- NX2 BreRun is a launcher that starts Switch 2 NUP backups, and Switch 1 games through LayeredFS, straight from the SD card.
+
+- It is installed to switch/nx2-brerun/nx2-brerun.nro, as its release specifies.
+
+- KaiClear inspects, backs up and clears the console's error reports (erpt).
+
+- kaiHEN Updater updates or reloads kaiHEN without restarting the console.
+
+- KaiCheat applies Atmosphère-format cheats to Switch 1 games, with an in-game menu.
+
+- Its manager app is installed to switch/kaicheat-manager/kaicheat-manager.nro, as its release specifies.
+
+- PKForge (silver115) is a Pokémon save editor, a separate implementation from the catalog's PKForge.
+
+- The stock catalog now has 46 apps.
+
+- Fix: when a release ships both an install zip and a source-code zip, the installer now picks the install zip (NS2xZilla v1.0.3-RC1 ships no bare .nro, so it is installed from its zip).
+
+- 自作ソフトのカタログに6本追加しました (純正 kaiHEN 用)。KaiTube、NX2 BreRun、KaiClear、kaiHEN Updater、KaiCheat、PKForge (silver115) です。
+
+- KaiTube は Switch 2 用の YouTube プレイヤーです。
+
+- NX2 BreRun は、Switch 2 の NUP バックアップと、LayeredFS 経由で Switch 1 のゲームを SD カードから直接起動するランチャーです。
+
+- リリースの指定どおり、switch/nx2-brerun/nx2-brerun.nro にインストールされます。
+
+- KaiClear は、本体のエラーレポート (erpt) の確認・バックアップ・削除ができます。
+
+- kaiHEN Updater は、本体を再起動せずに kaiHEN を更新・再読み込みできます。
+
+- KaiCheat は、Switch 1 のゲームに Atmosphère 形式のチートを適用でき、ゲーム内メニューがあります。
+
+- その管理アプリは、リリースの指定どおり switch/kaicheat-manager/kaicheat-manager.nro にインストールされます。
+
+- PKForge (silver115) はポケモンのセーブエディタで、カタログの PKForge とは別の実装です。
+
+- 純正用カタログは46本になりました。
+
+- 修正: リリースにインストール用 zip とソースコード用 zip の両方がある場合、インストール用 zip を選ぶようになりました (NS2xZilla v1.0.3-RC1 は単体の .nro が無いため、zip からインストールされます)。
+
 ## 20261206-2131
 
 - Added NS2xZilla to the homebrew catalog (for stock kaiHEN).

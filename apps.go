@@ -130,6 +130,12 @@ func builtinApps() []*appEntry {
 		{ID: "ouncebrew/hpak", Kind: "nro", Builtin: true, Name: "HPAK", Source: "release", Added: "20261130"},
 		{ID: "s8n/CivSwitchFS-kaiHEN", Kind: "nro", Builtin: true, Name: "CivSwitchFS-kaiHEN", Source: "release", Added: "20261130"},
 		{ID: "blueshockz47/NS2xZilla", Kind: "nro", Builtin: true, Name: "NS2xZilla", Source: "release", InstallPath: "NS2xZilla/NS2xZilla.nro", Added: "20261206"},
+		{ID: "Sank-kab/KaiTube", Kind: "nro", Builtin: true, Name: "KaiTube", Source: "release", Added: "20261208"},
+		{ID: "byizmysh/nx2-brerun", Kind: "nro", Builtin: true, Name: "NX2 BreRun", Source: "release", InstallPath: "nx2-brerun/nx2-brerun.nro", Added: "20261208"},
+		{ID: "Sank-kab/KaiClear", Kind: "nro", Builtin: true, Name: "KaiClear", Source: "release", PreRelease: true, Added: "20261208"},
+		{ID: "ouncebrew/kaihen-updater", Kind: "nro", Builtin: true, Name: "kaiHEN Updater", Source: "release", Added: "20261208"},
+		{ID: "Bryce4643/KaiCheat", Kind: "nro", Builtin: true, Name: "KaiCheat", Source: "release", InstallPath: "kaicheat-manager/kaicheat-manager.nro", Added: "20261208"},
+		{ID: "silver115/PKForge-Switch2", Kind: "nro", Builtin: true, Name: "PKForge (silver115)", Source: "release", Added: "20261208"},
 	}
 }
 
@@ -405,8 +411,19 @@ func pickNroAsset(a *appEntry, assets []relAsset) bool {
 			return true
 		}
 	}
-	for _, as := range assets {
-		if strings.HasSuffix(strings.ToLower(as.Name), ".zip") {
+	// Zip fallback: prefer the first zip that is not a source-code
+	// archive (a release may ship both an install zip and a -SOURCE
+	// zip, e.g. NS2xZilla v1.0.3-RC1, and the source tree is not the
+	// app); if only source archives exist, take the first zip as
+	// before.
+	for _, pass := range []bool{false, true} {
+		for _, as := range assets {
+			if !strings.HasSuffix(strings.ToLower(as.Name), ".zip") {
+				continue
+			}
+			if !pass && strings.Contains(strings.ToLower(as.Name), "source") {
+				continue
+			}
 			a.Source = "zip"
 			a.AssetName = ""
 			a.AssetURL = as.URL
