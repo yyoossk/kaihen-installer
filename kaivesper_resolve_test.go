@@ -10,15 +10,15 @@ import (
 
 // Live resolution check for the KaiVesper catalog entry: it is a
 // prerelease-only repo, so the entry must resolve the newest release
-// overall (v0.6.x-beta line) and pick the bare kaivesper.nro.
+// overall (v0.7.x-beta line) and pick the bare kaivesper.nro.
 func TestKaiVesperResolves(t *testing.T) {
 	a := &appEntry{ID: "Sank-kab/KaiVesper", Kind: "nro", Source: "release", PreRelease: true, Patched: true}
 	tag, assets, err := fetchRelease(a)
 	if err != nil {
 		t.Fatalf("fetchRelease: %v", err)
 	}
-	if !strings.HasPrefix(tag, "v0.6") {
-		t.Fatalf("tag = %q, want a v0.6.x tag", tag)
+	if !strings.HasPrefix(tag, "v0.7") {
+		t.Fatalf("tag = %q, want a v0.7.x tag", tag)
 	}
 	if !pickNroAsset(a, assets) {
 		t.Fatalf("no downloadable asset among: %v", assets)

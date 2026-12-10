@@ -136,6 +136,7 @@ func builtinApps() []*appEntry {
 		{ID: "ouncebrew/kaihen-updater", Kind: "nro", Builtin: true, Name: "kaiHEN Updater", Source: "release", Added: "20261208"},
 		{ID: "Bryce4643/KaiCheat", Kind: "nro", Builtin: true, Name: "KaiCheat", Source: "release", InstallPath: "kaicheat-manager/kaicheat-manager.nro", Added: "20261208"},
 		{ID: "silver115/PKForge-Switch2", Kind: "nro", Builtin: true, Name: "PKForge (silver115)", Source: "release", Added: "20261208"},
+		{ID: "MaxLiebe/VersionForge", Kind: "nro", Builtin: true, Name: "VersionForge", Source: "release", Added: "20261210"},
 	}
 }
 

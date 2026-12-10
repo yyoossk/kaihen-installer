@@ -5,6 +5,24 @@ Each entry is the GitHub release tag.
 kaiHEN Installer の主な変更履歴です (新しい順)。
 見出しは GitHub リリースのタグです。
 
+## 20261210-1208
+
+- Added VersionForge to the homebrew catalog (for stock kaiHEN).
+
+- VersionForge downgrades an installed game to version 1.0.0: it saves the installed update to the SD card first, and can put the update back later.
+
+- It also clears the "update required" prompt for a game that was downgraded another way.
+
+- The stock catalog now has 47 apps.
+
+- 自作ソフトのカタログに VersionForge を追加しました (純正 kaiHEN 用)。
+
+- VersionForge は、インストール済みのゲームをバージョン 1.0.0 に戻すソフトです。適用中の更新は先に SD カードへ保存され、後で元に戻せます。
+
+- 別の方法で戻したゲームの「更新が必要です」の表示を消すこともできます。
+
+- 純正用カタログは47本になりました。
+
 ## 20261208-1116
 
 - Added six apps to the homebrew catalog (for stock kaiHEN): KaiTube, NX2 BreRun, KaiClear, kaiHEN Updater, KaiCheat and PKForge (silver115).
