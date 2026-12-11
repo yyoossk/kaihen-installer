@@ -5,6 +5,20 @@ Each entry is the GitHub release tag.
 kaiHEN Installer の主な変更履歴です (新しい順)。
 見出しは GitHub リリースのタグです。
 
+## 20261211-1035
+
+- Added NS2xPCSX-Enhanced to the homebrew catalog (for stock kaiHEN).
+
+- NS2xPCSX-Enhanced is a PlayStation emulator for Switch 2. It needs your own PS1 BIOS dump in /switch/NS2xPCSX/bios/.
+
+- The stock catalog now has 48 apps.
+
+- 自作ソフトのカタログに NS2xPCSX-Enhanced を追加しました (純正 kaiHEN 用)。
+
+- NS2xPCSX-Enhanced は Switch 2 用の PlayStation エミュレーターです。自分の PS1 の BIOS ダンプが /switch/NS2xPCSX/bios/ に必要です。
+
+- 純正用カタログは48本になりました。
+
 ## 20261210-1208
 
 - Added VersionForge to the homebrew catalog (for stock kaiHEN).

@@ -12,7 +12,7 @@ func TestRodpadResolves(t *testing.T) {
 	}{
 		{"Rodpad/SW2NES", "v2.18.2", "sw2nes.nro", false},
 		{"Rodpad/SW2SNES", "v1.6.2", "sw2snes.nro", false},
-		{"Rodpad/SW2Transfer", "v2.0.2", "sw2transfer.nro", false},
+		{"Rodpad/SW2Transfer", "v2.2.1", "sw2transfer.nro", false},
 		// SW2PS2 tracks the newest release overall (prereleases
 		// included), per the user's 2026-11-25 decision; the newest
 		// overall is now v1.9.0-experimental.1 (2026-12-10).
