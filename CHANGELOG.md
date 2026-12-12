@@ -5,6 +5,20 @@ Each entry is the GitHub release tag.
 kaiHEN Installer の主な変更履歴です (新しい順)。
 見出しは GitHub リリースのタグです。
 
+## 20261212-1202
+
+- Added NS2xN64-Enhanced to the homebrew catalog (for stock kaiHEN).
+
+- NS2xN64-Enhanced is a Nintendo 64 emulator for Switch 2.
+
+- The stock catalog now has 49 apps.
+
+- 自作ソフトのカタログに NS2xN64-Enhanced を追加しました (純正 kaiHEN 用)。
+
+- NS2xN64-Enhanced は Switch 2 用の Nintendo 64 エミュレーターです。
+
+- 純正用カタログは49本になりました。
+
 ## 20261211-1035
 
 - Added NS2xPCSX-Enhanced to the homebrew catalog (for stock kaiHEN).

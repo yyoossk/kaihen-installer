@@ -138,6 +138,7 @@ func builtinApps() []*appEntry {
 		{ID: "silver115/PKForge-Switch2", Kind: "nro", Builtin: true, Name: "PKForge (silver115)", Source: "release", Added: "20261208"},
 		{ID: "MaxLiebe/VersionForge", Kind: "nro", Builtin: true, Name: "VersionForge", Source: "release", Added: "20261210"},
 		{ID: "blueshockz47/NS2xPCSX-Enhanced", Kind: "nro", Builtin: true, Name: "NS2xPCSX-Enhanced", Source: "release", Added: "20261211"},
+		{ID: "blueshockz47/NS2xN64-Enhanced", Kind: "nro", Builtin: true, Name: "NS2xN64-Enhanced", Source: "release", Added: "20261212"},
 	}
 }
 
