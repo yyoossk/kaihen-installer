@@ -5,6 +5,32 @@ Each entry is the GitHub release tag.
 kaiHEN Installer の主な変更履歴です (新しい順)。
 見出しは GitHub リリースのタグです。
 
+## 20261222-2243
+
+- The autoloader now uses the CivSwitchFS engine of upstream Civ-Autoloader v1.7.0-beta (bootstrap stock-20261222).
+
+- Stage two is faster: on the upstream test console the successful path dropped from about 35 s to about 14 s.
+
+- Boot reliability and cleanup are fixed upstream: the shared Loader session no longer stays Busy after the CodeFS swap, and the save capture uses a dedicated clone of the save filesystem, so the cleanup completes on the primary path.
+
+- The three fixes the fork used to add (OperateRange 0x0E, the 7 MiB dirty file, and the save-folder creation in the installer) are all upstream now, so the bootstrap carries no fork changes.
+
+- The autoloader SD files were updated to the v1.7.0-beta set: the kaiHEN files are now the 20261128.1 build, with the shared libraries, system.json and OunceShell included, and the engine reads /kaihen/bootstrap.bin as the fallback path.
+
+- The kaiHEN pins for the normal launch route are unchanged (stock 20261201.1, patched base 20261117.1).
+
+- オートローダーが上流 Civ-Autoloader v1.7.0-beta の CivSwitchFS エンジンを使うようになりました (ブートストラップ stock-20261222)。
+
+- 第2段階が速くなりました。上流のテスト機では成功まで約35秒から約14秒になっています。
+
+- 起動の信頼性と後片付けも上流で直りました。CodeFS 入れ替え後に共有ローダーセッションが Busy のまま残らなくなり、セーブの取り込みは専用の複製を使うため、後片付けが本筋で完了します。
+
+- フォークが足していた3点 (OperateRange の 0x0E、ダーティファイル 7MiB、インストーラーのセーブフォルダ作成) はいずれも上流に入ったため、ブートストラップにフォーク側の変更はありません。
+
+- オートローダーの SD ファイルを v1.7.0-beta の一式に更新しました。kaiHEN ファイルは 20261128.1 版になり、共有ライブラリ・system.json・OunceShell が加わりました。bootstrap.bin は /kaihen/bootstrap.bin の予備経路で読み込まれます。
+
+- 通常の起動経路の kaiHEN ピンは変更ありません (純正 20261201.1、パッチ版の土台 20261117.1)。
+
 ## 20261212-1202
 
 - Added NS2xN64-Enhanced to the homebrew catalog (for stock kaiHEN).

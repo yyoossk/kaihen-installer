@@ -87,15 +87,15 @@ Switch 2 (ファームウェア **23.0.1 ちょうど**) で、シヴィライ�
   オートローダーで起動する場合は従来どおりで、この選択は使いません。
 - **Autoloader** — after a one-time setup, kaiHEN starts from **Load Game** alone: no PC, no phone, no Pico, no network.
 
-  Includes the CivSwitchFS payload (stock-20261125b) from the companion fork.
+  Includes the CivSwitchFS payload (stock-20261222) from the companion fork: the engine of upstream Civ-Autoloader v1.7.0-beta.
 
-  The SD files follow upstream civ-autoloader, whose bundled hbmenu is now also the officially fixed kaiHEN 20261116 build.
+  The SD files follow upstream Civ-Autoloader v1.7.0-beta, whose bundled kaiHEN files are the 20261128.1 build.
 
   **オートローダー** — 初回だけ設定すれば、あとは**ゲームをロード**するだけで kaiHEN が起動します (PC・スマホ・Pico・ネットワーク不要)。
 
-  CivSwitchFS のペイロード (stock-20261125b) を同梱。
+  CivSwitchFS のペイロード (stock-20261222) を同梱。上流 Civ-Autoloader v1.7.0-beta のエンジンです。
 
-  SD ファイルは上流 civ-autoloader に追随し、同梱 hbmenu も公式修正済みの kaiHEN20261116 版になりました。
+  SD ファイルは上流 Civ-Autoloader v1.7.0-beta に追随し、同梱の kaiHEN ファイルは 20261128.1 版になりました。
 - **Homebrew catalog** — install compatible homebrew to the console over FTP (OunceShell), or send your own `.nro` files and folders.
 
   The newest release of each app is fetched automatically; if a release ships no files, the newest release that does is used.
@@ -308,7 +308,7 @@ After this one-time setup, starting kaiHEN is just **Load Game** on the console 
 
 The page explains what each on-screen message means and what to do when a run fails.
 
-The current payload is stock-20261125b: the stock upstream payload plus three small fixes.
+The current payload is stock-20261222: the CivSwitchFS engine of upstream Civ-Autoloader v1.7.0-beta, with no fork changes.
 
 オートローダーのセーブを入れるページです。
 
@@ -316,42 +316,42 @@ The current payload is stock-20261125b: the stock upstream payload plus three sm
 
 画面に出る文言ごとの意味と、失敗したときの対処も書いてあります。
 
-現在のペイロードは stock-20261125b です。
-純正ペイロードに小さな修正を3点足したものです。
+現在のペイロードは stock-20261222 です。
+上流 Civ-Autoloader v1.7.0-beta の CivSwitchFS エンジンで、フォーク側の変更はありません。
 
 The autoloader's payload comes from [yyoossk/CivSwitchFS](https://github.com/yyoossk/CivSwitchFS).
 
-The current bootstrap is stock-20261125b.
+The current bootstrap is stock-20261222.
 
-Its fixes over upstream are:
+It carries no fork changes: the three fixes this fork used to add are all upstream now.
 - **OperateRange packet size** — the cache-invalidate command declares the correct 0x0E words, matching the reference implementation.
 - **Dirty file 7 MiB** — reduced from 8 MiB, leaving 1 MiB of headroom under the save-data cap.
 - **Installer creates the save folders** — if the console's save data has no saves/Single folder, the autoloader-save installer creates it first instead of failing with `create : 0x202`.
 
-See the [CivSwitchFS releases](https://github.com/yyoossk/CivSwitchFS/releases) for details.
+Stage two is faster in this engine: on the upstream test console the successful path dropped from about 35 s to about 14 s.
 
-On the test console, every improved payload stopped at the first step of every boot, and this one booted on the first try.
+See the [CivSwitchFS releases](https://github.com/yyoossk/CivSwitchFS/releases) for details.
 
 The fork's earlier improvements (timing learning, the freeze fix, and the retry changes) are not in the current bootstrap.
 
-Which of them breaks the first step is still under investigation.
+The first boot of this bootstrap on the test console is still to be confirmed.
 
 オートローダーのペイロードは [yyoossk/CivSwitchFS](https://github.com/yyoossk/CivSwitchFS) のものです。
 
-現在のブートストラップは stock-20261125b です。
+現在のブートストラップは stock-20261222 です。
 
-upstream からの修正点は次の3点です。
+フォーク側の変更はありません。このフォークが足していた3点は、いずれも上流に入りました。
 - **OperateRange のパケットサイズ** — キャッシュ無効化の命令が、参照実装と一致する正しい 0x0E 語を宣言します。
 - **ダーティファイル 7MiB** — 8MiB から縮小し、セーブデータ上限に対して 1MiB の余裕を残します。
 - **インストーラーがセーブフォルダを作成** — 本体のセーブデータに saves/Single フォルダが無い場合も、インストーラーが先に作るため「create : 0x202」で失敗しません。
 
-詳しくは [CivSwitchFS のリリース](https://github.com/yyoossk/CivSwitchFS/releases) を見てください。
+このエンジンでは第2段階が速くなりました。上流のテスト機では成功まで約35秒から約14秒になっています。
 
-テスト機では、改良版ペイロードが毎回起動の最初の段階で止まる中、これだけが一発で起動しました。
+詳しくは [CivSwitchFS のリリース](https://github.com/yyoossk/CivSwitchFS/releases) を見てください。
 
 フォークの従来の改良 (タイミング学習、フリーズ修正、リトライ変更) は現在のブートストラップには入っていません。
 
-そのどれが最初の段階を止めているかは調査中です。
+このブートストラップのテスト機での初回起動は未確認です。
 
 | 日本語 | English |
 | --- | --- |

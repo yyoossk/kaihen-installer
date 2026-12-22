@@ -11,8 +11,8 @@ func TestOunceMTPResolves(t *testing.T) {
 	if err != nil {
 		t.Fatalf("fetchRelease: %v", err)
 	}
-	if tag != "v1.0.0" {
-		t.Fatalf("tag = %q, want %q", tag, "v1.0.0")
+	if tag != "v1.1.0" {
+		t.Fatalf("tag = %q, want %q", tag, "v1.1.0")
 	}
 	if !pickNroAsset(a, assets) {
 		t.Fatalf("no downloadable asset among: %v", assets)

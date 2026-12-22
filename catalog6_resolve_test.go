@@ -37,14 +37,14 @@ func TestNX2BreRunResolves(t *testing.T) {
 	if err != nil {
 		t.Fatalf("fetchRelease: %v", err)
 	}
-	if tag != "v0.99" {
-		t.Fatalf("tag = %q, want %q", tag, "v0.99")
+	if tag != "v1.2" {
+		t.Fatalf("tag = %q, want %q", tag, "v1.2")
 	}
 	if !pickNroAsset(a, assets) {
 		t.Fatalf("no downloadable asset among: %v", assets)
 	}
-	if a.AssetName != "nx2-brerun-v0.99.nro" {
-		t.Fatalf("picked asset = %q, want %q", a.AssetName, "nx2-brerun-v0.99.nro")
+	if a.AssetName != "nx2-brerun-v1.2.nro" {
+		t.Fatalf("picked asset = %q, want %q", a.AssetName, "nx2-brerun-v1.2.nro")
 	}
 	if a.Source == "zip" {
 		t.Fatalf("picked a zip; want the bare nro")

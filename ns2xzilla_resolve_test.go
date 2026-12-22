@@ -1,36 +1,35 @@
 package main
 
 import (
-	"strings"
 	"testing"
 )
 
 // Live resolution check for the NS2xZilla catalog entry.
 // v1.0.2-Stable carried a bare NS2xZilla.nro; v1.0.3-RC1 dropped it
-// and ships only an install zip (switch/NS2xZilla-USBRC1/ tree) and a
-// -SOURCE zip. The picker must take the install zip (tree install),
-// never the source archive; the entry's InstallPath applies only if
-// a bare nro returns in a later release.
+// and shipped only zips; v1.0.5 carries the bare nro again (byte-
+// identical to the one inside its install zip, verified 2026-12-22),
+// so the picker takes the bare nro and the entry's InstallPath
+// places it in switch/NS2xZilla/.
 func TestNS2xZillaResolves(t *testing.T) {
 	a := &appEntry{ID: "blueshockz47/NS2xZilla", Kind: "nro", Source: "release", InstallPath: "NS2xZilla/NS2xZilla.nro"}
 	tag, assets, err := fetchRelease(a)
 	if err != nil {
 		t.Fatalf("fetchRelease: %v", err)
 	}
-	if tag != "v1.0.3-RC1" {
-		t.Fatalf("tag = %q, want %q", tag, "v1.0.3-RC1")
+	if tag != "v1.0.5" {
+		t.Fatalf("tag = %q, want %q", tag, "v1.0.5")
 	}
 	if !pickNroAsset(a, assets) {
 		t.Fatalf("no downloadable asset among: %v", assets)
 	}
-	if a.Source != "zip" {
-		t.Fatalf("source = %q, want %q (no bare nro in this release)", a.Source, "zip")
+	if a.AssetName != "NS2xZilla.nro" {
+		t.Fatalf("picked asset = %q, want %q", a.AssetName, "NS2xZilla.nro")
 	}
-	if strings.Contains(strings.ToLower(a.AssetURL), "source") {
-		t.Fatalf("picked the source archive: %q", a.AssetURL)
+	if a.Source == "zip" {
+		t.Fatalf("picked a zip; want the bare nro")
 	}
-	if !strings.Contains(a.AssetURL, "NS2xZilla-v1.0.3-USBRC1.zip") {
-		t.Fatalf("picked asset URL = %q, want the install zip", a.AssetURL)
+	if got := appInstallRel(a); got != "NS2xZilla/NS2xZilla.nro" {
+		t.Fatalf("install rel = %q, want %q", got, "NS2xZilla/NS2xZilla.nro")
 	}
 }
 

@@ -24,42 +24,47 @@ import (
 // network. The save is installed through the already-running loader on
 // :9026, using the exact protocol of the fork's tools/persist-install.mjs:
 //
-//   1. send the persist bootstrap (the improved build — timing learning,
-//      the IPC freeze fix and the retry reliability port — published as
-//      a release asset of the yyoossk/CivSwitchFS fork; downloaded on
-//      use, with the zip and the
-//      bootstrap inside it both pinned by SHA-256),
-//   2. send the pristine save template (downloaded from the same fork,
-//      pinned by size + SHA-256) as base64 chunks of 400,000 chars,
+//   1. send the persist bootstrap (the stock-20261222 build: the
+//      CivSwitchFS engine of SeanHeuc/Civ-Autoloader v1.7.0-beta —
+//      CivSwitchFS @b14513e, the upstream "Last dance" merge plus the
+//      autoloader overlay — built with that tree's own persist build
+//      and carrying no fork changes; published as a release asset of
+//      the yyoossk/CivSwitchFS fork; downloaded on use, with the zip
+//      and the bootstrap inside it both pinned by SHA-256),
+//   2. send the pristine save template (downloaded from upstream
+//      CivSwitchFS, pinned by size + SHA-256) as base64 chunks of
+//      400,000 chars,
 //   3. call installFromTemplate() and wait for the completion marker.
 //
 // The ESP32 firmware of civ-autoloader ships byte-identical artifacts
 // (its make_persist_blobs.py reads the same dist/persist outputs), so this
 // network install produces the same save the board would.
 //
-// The SD card files come from SeanHeuc/civ-autoloader @a40e104
-// (packages/sdcard/vendor), each pinned by SHA-256 and used exactly
-// as published. The bundled hbmenu.nro is the kaiHEN 20261116 build,
-// which no longer looks up the system language at startup, so the
-// textInit() 2345-0011 failure does not occur and no patch is needed.
+// The SD card files come from SeanHeuc/Civ-Autoloader @c458797e
+// (the v1.7.0-beta tag, packages/sdcard/vendor), each pinned by
+// SHA-256 and used exactly as published, in the layout its stage.py
+// stages. They are the kaiHEN 20261128.1 files, which satisfy the
+// v1.7.0-beta minimum (kaiHEN 20261127.1); the engine reads
+// /kaihen/bin/bootstrap.bin first and falls back to
+// /kaihen/bootstrap.bin, where the staged copy sits.
 
 const (
-	autoloaderBootstrapSHA = "02a40c7e8ab5733d4fdb46045191f83f2974413398c54fa73e5b7cd789c7a363"
+	autoloaderBootstrapSHA = "73acc7da12959c56d3be372f1c48b3c176d11edcede971414a1ed4e1a0c1d3cc"
 
-	// The improved persist bundle (persist-bootstrap.js + save template)
+	// The persist bundle (persist-bootstrap.js + save template)
 	// as published on the yyoossk/CivSwitchFS fork's release page. The
 	// whole zip is hash-pinned, and the bootstrap extracted from it is
 	// hash-pinned again before use.
-	autoloaderImprovedZipURL = "https://github.com/yyoossk/CivSwitchFS/releases/download/stock-20261125b/civswitchfs-persist-stock-20261125b.zip"
-	autoloaderImprovedZipSHA = "f7bc1e551e840c5d13ea17e2c18208484ad94d1b83c38f53cbb3716f118854cd"
+	autoloaderImprovedZipURL = "https://github.com/yyoossk/CivSwitchFS/releases/download/stock-20261222/civswitchfs-persist-stock-20261222.zip"
+	autoloaderImprovedZipSHA = "00f5bd4d33d43f901a9315fb8ea0597b85f0354de092b4238256115ca792fd63"
 
 	autoloaderTplURL  = "https://raw.githubusercontent.com/SeanHeuc/CivSwitchFS/59a1ea6667944583b2305412472ec319deeee009/persist/save_template.bin"
 	autoloaderTplSize = 1159730
 	autoloaderTplSHA  = "32fa8a0d6dd0a480d8e541e63ea44c4619bc6f7be4282cfc3cb6a4f6d305dfae"
 
-	autoloaderVendorBase = "https://raw.githubusercontent.com/SeanHeuc/civ-autoloader/a40e104b6beb2f2e4c5c401fb8420b51b61040f4/packages/sdcard/vendor/"
+	autoloaderVendorBase = "https://raw.githubusercontent.com/SeanHeuc/Civ-Autoloader/c458797efe8cae47adf67d494347136dd8b56132/packages/sdcard/vendor/"
 
-	hbmenuSHA = "f0dcce7fe8064192b4a4ae6489d7684222aad485025a493027d0dc0aba0203aa"
+	hbmenuSHA = "4217fb0ba9d9f6e742c398f48ab870d8c315ed11f61526b419c2c0fb94234370"
 )
 
 // autoloaderSDFile is one SD card file: repo path under vendor/, destination
@@ -73,11 +78,20 @@ type autoloaderSDFile struct {
 
 var autoloaderSDFiles = []autoloaderSDFile{
 	{src: "hbmenu.nro", dst: "hbmenu.nro", sha: hbmenuSHA},
-	{src: "bootstrap.bin", dst: filepath.Join("kaihen", "bootstrap.bin"), sha: "dee76b820d4504e39ba360e238226a0c96665a443bfd0cb334e34ba38b4c068d"},
-	{src: "hen/main", dst: filepath.Join("kaihen", "bin", "hen", "main"), sha: "7220bbc935cb364aeb1f7381d442ea4e22c6bf767e18e4eb5dd8a6bb44a9265a"},
-	{src: "ro/main", dst: filepath.Join("kaihen", "bin", "ro", "main"), sha: "a9a60df28f942b5a26ce55772d2185203182d4fa9feba5a2b574b7e39eb74f42"},
-	{src: "game/main", dst: filepath.Join("kaihen", "bin", "game", "main"), sha: "f72ac5f94b8263a83e2ae698ca5ef91b192127d01778105293419d896247563c"},
-	{src: "hen-options.txt", dst: filepath.Join("kaihen", "hen-options.txt"), sha: "1c368a92808971f885ad87982289c843708aec57103019f4b0dcef1b63ca4baf"},
+	{src: "bootstrap.bin", dst: filepath.Join("kaihen", "bootstrap.bin"), sha: "5cc07ff55890d0653a826e9038bbedfb28ec9e7213f62380f5eeb3c543c79753"},
+	{src: "hen/main", dst: filepath.Join("kaihen", "bin", "hen", "main"), sha: "927d9295eab3274abe6afd23c77ae012babb27331b980483a14a56589fe7e27f"},
+	{src: "ro/main", dst: filepath.Join("kaihen", "bin", "ro", "main"), sha: "c364bcfd52a5b0f30aae38d0b7d0cbbe97f3e61eb36a3787ccc29511f7fd2abb"},
+	{src: "game/main", dst: filepath.Join("kaihen", "bin", "game", "main"), sha: "b988d45167ac52e1fa777fe71fcde1a21c92d29512f0540c1f7402a3462e161e"},
+	{src: "system.json", dst: filepath.Join("kaihen", "system.json"), sha: "5fc4a4963198edd0fadd32a6bbf8185a60bdc2808084723ad1718e3d0dfa77b7"},
+	{src: "lib/libEGL.so.1", dst: filepath.Join("kaihen", "lib", "libEGL.so.1"), sha: "02df70d8d7d7a5d150de2fb72455fe04fab0bb2f7451e6606f4da2c31e1e3120"},
+	{src: "lib/libGL.so.1", dst: filepath.Join("kaihen", "lib", "libGL.so.1"), sha: "66d8131cdbea276cfd1147a6a9ee7cc6f918bda7249c2b43b5beb3f63b3856ae"},
+	{src: "lib/libGLESv2.so.2", dst: filepath.Join("kaihen", "lib", "libGLESv2.so.2"), sha: "a55d9de52f315899143cd5d8c8ff785ac16a31aef68ccc6942c4065264d2bdc2"},
+	{src: "lib/libounce.so.1", dst: filepath.Join("kaihen", "lib", "libounce.so.1"), sha: "8b69349df178a1861d782a47aabfc7668cbc32e2f7a0061783e1fe641b94e881"},
+	{src: "lib/libouncevk-gl.so.1", dst: filepath.Join("kaihen", "lib", "libouncevk-gl.so.1"), sha: "65b927e5f5117450690f7d7c09ceafa939486ac935a22d79e349028098168f4b"},
+	{src: "lib/libouncevk.so.1", dst: filepath.Join("kaihen", "lib", "libouncevk.so.1"), sha: "9bc713564fbcf8b26cb0ff3733996d989b864d519e1c9ac05a3256fc0af664fb"},
+	{src: "lib/libstdc++.so.6", dst: filepath.Join("kaihen", "lib", "libstdc++.so.6"), sha: "559276ade71fcec0a6f72304871d8774843448aec1154465132efb3318117c8c"},
+	{src: "lib/libvulkan.so.1", dst: filepath.Join("kaihen", "lib", "libvulkan.so.1"), sha: "93f7b556817df5f7b0aa0a32a75aabd923a907714d82b3ae85a12c4f70ca67c0"},
+	{src: "ounceshell/ounceshell.nro", dst: filepath.Join("switch", "ounceshell", "ounceshell.nro"), sha: "c757a44dab13e4a4b9fdfa54b9bdae749bd0e62a962ee675e2c379ecc305f01f"},
 	{src: "plugins/ftpd.nso", dst: filepath.Join("kaihen", "plugins", "ftpd.nso"), sha: "17e50a96491f4ec49dfc5be3ea05141a106aee6e401c7c6d468da932a3490cee"},
 }
 
@@ -163,9 +177,8 @@ func ensureAutoloaderTemplate(log logFn, lang string) error {
 	return nil
 }
 
-// ensureAutoloaderSD downloads (once, hash-pinned) the SD card files,
-// patches hbmenu.nro, and stages everything beside the exe in
-// autoloader-sd/<SD layout>.
+// ensureAutoloaderSD downloads (once, hash-pinned) the SD card files
+// and stages everything beside the exe in autoloader-sd/<SD layout>.
 func ensureAutoloaderSD(log logFn, lang string) error {
 	need := false
 	for _, f := range autoloaderSDFiles {
