@@ -37,14 +37,14 @@ func TestNX2BreRunResolves(t *testing.T) {
 	if err != nil {
 		t.Fatalf("fetchRelease: %v", err)
 	}
-	if tag != "v1.2" {
-		t.Fatalf("tag = %q, want %q", tag, "v1.2")
+	if tag != "v1.3" {
+		t.Fatalf("tag = %q, want %q", tag, "v1.3")
 	}
 	if !pickNroAsset(a, assets) {
 		t.Fatalf("no downloadable asset among: %v", assets)
 	}
-	if a.AssetName != "nx2-brerun-v1.2.nro" {
-		t.Fatalf("picked asset = %q, want %q", a.AssetName, "nx2-brerun-v1.2.nro")
+	if a.AssetName != "nx2-brerun-v1.3.nro" {
+		t.Fatalf("picked asset = %q, want %q", a.AssetName, "nx2-brerun-v1.3.nro")
 	}
 	if a.Source == "zip" {
 		t.Fatalf("picked a zip; want the bare nro")
@@ -83,8 +83,8 @@ func TestKaihenUpdaterResolves(t *testing.T) {
 	if err != nil {
 		t.Fatalf("fetchRelease: %v", err)
 	}
-	if tag != "1.0.0" {
-		t.Fatalf("tag = %q, want %q", tag, "1.0.0")
+	if tag != "1.0.1" {
+		t.Fatalf("tag = %q, want %q", tag, "1.0.1")
 	}
 	if !pickNroAsset(a, assets) {
 		t.Fatalf("no downloadable asset among: %v", assets)

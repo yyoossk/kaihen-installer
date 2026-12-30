@@ -5,6 +5,28 @@ Each entry is the GitHub release tag.
 kaiHEN Installer の主な変更履歴です (新しい順)。
 見出しは GitHub リリースのタグです。
 
+## 20261231-0010
+
+- The autoloader now uses the CivSwitchFS engine of upstream Civ-Autoloader v1.7.8-beta (bootstrap stock-20261230, no fork changes).
+
+- The upstream dirty-file size was retuned to 3 MiB by upstream measurement.
+
+- The autoloader SD files are now the official kaiHEN 1.0.0 files, with bootstrap.bin at /kaihen/bin/bootstrap.bin.
+
+- The stock kaiHEN pin for the normal launch route is now the official kaiHEN 1.0.0 (was 20261201.1).
+
+- The patched type is unchanged: its base stays on kaiHEN 20261117.1 with the switch2-modbridge binaries.
+
+- オートローダーが上流 Civ-Autoloader v1.7.8-beta の CivSwitchFS エンジンを使うようになりました (ブートストラップ stock-20261230、フォーク側の変更はありません)。
+
+- ダーティファイルのサイズは、上流の実測により 3MiB に調整されました。
+
+- オートローダーの SD ファイルが公式 kaiHEN 1.0.0 のファイルになりました。bootstrap.bin は /kaihen/bin/bootstrap.bin に置きます。
+
+- 通常の起動経路の純正 kaiHEN ピンを、公式 kaiHEN 1.0.0 にしました (これまでは 20261201.1)。
+
+- パッチ版は変更ありません。土台は kaiHEN 20261117.1 に switch2-modbridge のバイナリを重ねたままです。
+
 ## 20261222-2243
 
 - The autoloader now uses the CivSwitchFS engine of upstream Civ-Autoloader v1.7.0-beta (bootstrap stock-20261222).

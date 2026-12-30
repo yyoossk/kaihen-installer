@@ -42,17 +42,15 @@ Switch 2 (ファームウェア **23.0.1 ちょうど**) で、シヴィライ�
 
   On the kaiHEN page you can choose between the **stock** type, used exactly as published, and a **patched** type.
 
-  The stock type is pinned to **20261201.1**, the newest kaiHEN release.
+  The stock type is pinned to **1.0.0**, the newest kaiHEN release.
 
   To update kaiHEN, just update this app and start kaiHEN with the stock type: the new release is downloaded and prepared automatically.
 
-  20261201.1 supports dynamically linked homebrew, and the shared libraries it needs (kaihen/lib) are copied to the SD card automatically when you install homebrew from the catalog.
+  1.0.0 keeps the shared libraries that dynamically linked homebrew needs (kaihen/lib), and they are copied to the SD card automatically when you install homebrew from the catalog.
 
-  In 20261201.1, plugins can get the file-system process handle from kaiHEN (protocol 14), so a plugin can patch the file system through ro:dmnt without kaiHEN itself shipping the patch.
+  1.0.0 adds hot reloading for kaiHEN and plugins, so the console needs restarting much less often.
 
-  If another kaiHEN has run since the console was last restarted, restart the console before the first start: LayeredFS is installed only once per boot.
-
-  Known issue in 20261201.1: files with non-ASCII names (Japanese, accents, emoji) do not show in folder listings in OunceShell or over FTP; they can still be opened, downloaded and deleted by name.
+  It also bundles hpak for package management and adds crash reports that help developers diagnose plugins and applications.
 
   The patched type keeps its own base pin: it overlays switch2-modbridge's ro:dmnt binaries onto kaiHEN **20261117.1**, the release those patches are built against, so it does not follow the stock pin.
 
@@ -66,17 +64,15 @@ Switch 2 (ファームウェア **23.0.1 ちょうど**) で、シヴィライ�
 
   「kaiHENを導入」のページで、公開ファイルをそのまま使う**純正版**と、**パッチ版**を選べます。
 
-  純正版は、最新の kaiHEN **20261201.1** に固定しています。
+  純正版は、最新の kaiHEN **1.0.0** に固定しています。
 
   kaiHEN をアップデートするには、このアプリを更新して純正版のまま kaiHEN を起動するだけです。新しいリリースは自動でダウンロードして用意します。
 
-  20261201.1 は動的リンクの自作ソフトに対応し、必要な共有ライブラリ (kaihen/lib) は、カタログから自作ソフトをインストールするときに SD カードへ自動でコピーします。
+  1.0.0 は動的リンクの自作ソフトに必要な共有ライブラリ (kaihen/lib) を引き続き含み、カタログから自作ソフトをインストールするときに SD カードへ自動でコピーします。
 
-  20261201.1 では、プラグインが kaiHEN からファイルシステムのプロセスハンドルを取得できるようになりました (protocol 14)。プラグイン側から ro:dmnt 経由でファイルシステムにパッチを当てられます。
+  1.0.0 では kaiHEN とプラグインのホットリロードに対応し、本体を再起動する場面が大幅に減ります。
 
-  前回の起動から別の kaiHEN が動いていた場合は、初回起動の前に本体を再起動してください。LayeredFS は起動ごとに1回だけ入ります。
-
-  20261201.1 の既知の問題: 日本語などの非ASCII文字を含むファイル名は、OunceShell や FTP のフォルダ一覧に出ません。名前を指定すれば開く・ダウンロード・削除はできます。
+  パッケージ管理用の hpak が同梱され、プラグインやアプリの診断に使えるクラッシュレポートも追加されました。
 
   パッチ版の土台は別に固定しています。パッチが対応するリリースである kaiHEN **20261117.1** に switch2-modbridge の ro:dmnt バイナリを重ねたもので、純正版のピンには追従しません。
 
@@ -87,15 +83,15 @@ Switch 2 (ファームウェア **23.0.1 ちょうど**) で、シヴィライ�
   オートローダーで起動する場合は従来どおりで、この選択は使いません。
 - **Autoloader** — after a one-time setup, kaiHEN starts from **Load Game** alone: no PC, no phone, no Pico, no network.
 
-  Includes the CivSwitchFS payload (stock-20261222) from the companion fork: the engine of upstream Civ-Autoloader v1.7.0-beta.
+  Includes the CivSwitchFS payload (stock-20261230) from the companion fork: the engine of upstream Civ-Autoloader v1.7.8-beta.
 
-  The SD files follow upstream Civ-Autoloader v1.7.0-beta, whose bundled kaiHEN files are the 20261128.1 build.
+  The SD files are the official kaiHEN 1.0.0 files, with bootstrap.bin at /kaihen/bin/bootstrap.bin.
 
   **オートローダー** — 初回だけ設定すれば、あとは**ゲームをロード**するだけで kaiHEN が起動します (PC・スマホ・Pico・ネットワーク不要)。
 
-  CivSwitchFS のペイロード (stock-20261222) を同梱。上流 Civ-Autoloader v1.7.0-beta のエンジンです。
+  CivSwitchFS のペイロード (stock-20261230) を同梱。上流 Civ-Autoloader v1.7.8-beta のエンジンです。
 
-  SD ファイルは上流 Civ-Autoloader v1.7.0-beta に追随し、同梱の kaiHEN ファイルは 20261128.1 版になりました。
+  SD ファイルは公式 kaiHEN 1.0.0 のファイルで、bootstrap.bin は /kaihen/bin/bootstrap.bin に置きます。
 - **Homebrew catalog** — install compatible homebrew to the console over FTP (OunceShell), or send your own `.nro` files and folders.
 
   The newest release of each app is fetched automatically; if a release ships no files, the newest release that does is used.
@@ -308,7 +304,7 @@ After this one-time setup, starting kaiHEN is just **Load Game** on the console 
 
 The page explains what each on-screen message means and what to do when a run fails.
 
-The current payload is stock-20261222: the CivSwitchFS engine of upstream Civ-Autoloader v1.7.0-beta, with no fork changes.
+The current payload is stock-20261230: the CivSwitchFS engine of upstream Civ-Autoloader v1.7.8-beta, with no fork changes.
 
 オートローダーのセーブを入れるページです。
 
@@ -316,16 +312,16 @@ The current payload is stock-20261222: the CivSwitchFS engine of upstream Civ-Au
 
 画面に出る文言ごとの意味と、失敗したときの対処も書いてあります。
 
-現在のペイロードは stock-20261222 です。
-上流 Civ-Autoloader v1.7.0-beta の CivSwitchFS エンジンで、フォーク側の変更はありません。
+現在のペイロードは stock-20261230 です。
+上流 Civ-Autoloader v1.7.8-beta の CivSwitchFS エンジンで、フォーク側の変更はありません。
 
 The autoloader's payload comes from [yyoossk/CivSwitchFS](https://github.com/yyoossk/CivSwitchFS).
 
-The current bootstrap is stock-20261222.
+The current bootstrap is stock-20261230.
 
 It carries no fork changes: the three fixes this fork used to add are all upstream now.
 - **OperateRange packet size** — the cache-invalidate command declares the correct 0x0E words, matching the reference implementation.
-- **Dirty file 7 MiB** — reduced from 8 MiB, leaving 1 MiB of headroom under the save-data cap.
+- **Dirty file 3 MiB** — retuned to 3 MiB by upstream measurement.
 - **Installer creates the save folders** — if the console's save data has no saves/Single folder, the autoloader-save installer creates it first instead of failing with `create : 0x202`.
 
 Stage two is faster in this engine: on the upstream test console the successful path dropped from about 35 s to about 14 s.
@@ -338,11 +334,11 @@ The first boot of this bootstrap on the test console is still to be confirmed.
 
 オートローダーのペイロードは [yyoossk/CivSwitchFS](https://github.com/yyoossk/CivSwitchFS) のものです。
 
-現在のブートストラップは stock-20261222 です。
+現在のブートストラップは stock-20261230 です。
 
 フォーク側の変更はありません。このフォークが足していた3点は、いずれも上流に入りました。
 - **OperateRange のパケットサイズ** — キャッシュ無効化の命令が、参照実装と一致する正しい 0x0E 語を宣言します。
-- **ダーティファイル 7MiB** — 8MiB から縮小し、セーブデータ上限に対して 1MiB の余裕を残します。
+- **ダーティファイル 3MiB** — 上流の実測により 3MiB に調整されました。
 - **インストーラーがセーブフォルダを作成** — 本体のセーブデータに saves/Single フォルダが無い場合も、インストーラーが先に作るため「create : 0x202」で失敗しません。
 
 このエンジンでは第2段階が速くなりました。上流のテスト機では成功まで約35秒から約14秒になっています。

@@ -58,7 +58,6 @@ func setupExeDir() {
 	exeDir = filepath.Dir(exe)
 }
 
-
 func nodeExe() string {
 	if p := os.Getenv("KAIHEN_NODE"); p != "" {
 		return p
